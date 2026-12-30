@@ -365,13 +365,17 @@ $('bar').innerHTML='<i></i>'.repeat(N);
 const segs=[...$('bar').children];
 const unlock=()=>{if(N>ASK+1)return;const u=$('us');u.hidden=false;pages.push(u);N++;const i=document.createElement('i');$('bar').append(i);segs.push(i);scatter();ui();place()};
 let at=0,p=0,yes=false;
-const go=i=>{at=Math.max(0,Math.min(N-1,i));story.scrollTo({left:at*story.clientWidth,behavior:calm.matches?'auto':'smooth'});ui()};
+/* If the smooth scroll stalls (slow phone, battery saver), jump to the page instead of staying stuck. */
+let aim=-1,jump=0;
+const go=i=>{at=aim=Math.max(0,Math.min(N-1,i));story.scrollTo({left:at*story.clientWidth,behavior:calm.matches?'auto':'smooth'});ui();
+  clearTimeout(jump);jump=setTimeout(()=>{if(aim>=0&&Math.abs(story.scrollLeft-aim*story.clientWidth)>8)story.scrollTo({left:aim*story.clientWidth,behavior:'instant'});aim=-1},1000)};
+story.addEventListener('touchstart',()=>{aim=-1;clearTimeout(jump)},{passive:true});
 const ui=()=>{$('prev').disabled=at===0;$('next').disabled=at===N-1;$('next').textContent=at===ASK?'See our pictures':at?'Next':'Start'};
 $('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
 addEventListener('keydown',e=>{if($('photo').open)return;const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(at+k)}});
 story.addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(playing){finish();return}if(at>ASK||at===ASK&&!yes)return;go(at+(e.clientX<W*.3?-1:1))});
 let settle;
-story.addEventListener('scroll',()=>{p=story.scrollLeft/(story.clientWidth||1);clearTimeout(settle);settle=setTimeout(()=>{at=Math.round(p);ui()},120);place();if(ready)arrive();if(calm.matches)draw(0)},{passive:true});
+story.addEventListener('scroll',()=>{p=story.scrollLeft/(story.clientWidth||1);clearTimeout(settle);settle=setTimeout(()=>{if(aim>=0&&Math.round(p)!==aim)return;at=Math.round(p);ui()},120);place();if(ready)arrive();if(calm.matches)draw(0)},{passive:true});
 
 const ground=$('ground');
 const place=()=>{const off=Math.min(1,p,Math.abs(ASK-p));ground.style.transform=`translate(-50%,${Math.max(0,off)*125}%)`;
