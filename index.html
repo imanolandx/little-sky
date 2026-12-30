@@ -217,8 +217,6 @@ small{font-size:13px;color:var(--soft);display:block}
 #us{gap:8px}
 #us h2{font-size:clamp(31px,9.2vw,64px);max-width:11em;line-height:1.2}
 #pics{position:absolute;inset:0}
-#pics>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#pics>svg path{fill:none;stroke:#ffc9d3;stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:round;animation:glow .9s ease-out}
 #pics button{position:absolute;width:60px;height:60px;min-height:0;padding:0;margin:-30px 0 0 -30px;border-radius:50%;background:none;touch-action:manipulation}
 #pics button svg{width:var(--z);height:var(--z);flex:none;overflow:visible;animation:twinkle var(--t) ease-in-out infinite alternate;transform-origin:50% 50%}
 #pics .open svg path{fill:var(--rose)}
@@ -512,15 +510,14 @@ const throwStars=()=>{const u=$('us'),o=u.getBoundingClientRect(),n=PICTURES.len
     keep=got;const xs=got.map(g=>g[0]),ys=got.map(g=>g[1]);
     if(n<3||Math.max(...xs)-Math.min(...xs)>W*.5&&Math.max(...ys)-Math.min(...ys)>H*.38)break}   /* random, but never all bunched in one corner */
   while(keep.length<n)keep.push([40+R()*(W-80),H*.3+R()*H*.5]);return keep};
-const joinUp=()=>{$('trace').innerHTML=opened.slice(1).map((b,i)=>{const[x,y]=spots[opened[i]],[X,Y]=spots[b],L=Math.hypot(X-x,Y-y)||1,k=22/L;return`<path d="M${x+(X-x)*k} ${y+(Y-y)*k}L${X-(X-x)*k} ${Y-(Y-y)*k}"/>`}).join('')};
 const scatter=()=>{const box=$('pics'),R=Math.random;
-  if(!box.children.length)box.innerHTML='<svg id="trace" aria-hidden="true"></svg>'+PICTURES.map((q,i)=>`<button class="k" aria-label="Open picture ${i+1} of ${PICTURES.length}"><svg viewBox="-28 -28 56 56" aria-hidden="true" style="--z:${38+R()*28|0}px;--r:${R()*44-22|0}deg;--t:${(1.2+R()*1.6).toFixed(2)}s;animation-delay:${(-R()*3).toFixed(2)}s"><circle r="26" fill="#ffe9a6" opacity=".12"/><circle r="15" fill="#ffe9a6" opacity=".2"/>${st(0,0,21,R()>.35?'#ffe9a6':'#fffaf0')}<circle r="3.500" fill="#fff"/></svg></button>`).join('');
-  spots=throwStars();box.querySelectorAll('button').forEach((b,i)=>{b.style.left=spots[i][0]+'px';b.style.top=spots[i][1]+'px'});joinUp();
+  if(!box.children.length)box.innerHTML=PICTURES.map((q,i)=>`<button class="k" aria-label="Open picture ${i+1} of ${PICTURES.length}"><svg viewBox="-28 -28 56 56" aria-hidden="true" style="--z:${38+R()*28|0}px;--r:${R()*44-22|0}deg;--t:${(1.2+R()*1.6).toFixed(2)}s;animation-delay:${(-R()*3).toFixed(2)}s"><circle r="26" fill="#ffe9a6" opacity=".12"/><circle r="15" fill="#ffe9a6" opacity=".2"/>${st(0,0,21,R()>.35?'#ffe9a6':'#fffaf0')}<circle r="3.500" fill="#fff"/></svg></button>`).join('');
+  spots=throwStars();box.querySelectorAll('button').forEach((b,i)=>{b.style.left=spots[i][0]+'px';b.style.top=spots[i][1]+'px'});
   PICTURES.forEach(q=>{if(q.src)new Image().src=q.src})};
 const starOf=i=>$('pics').querySelectorAll('button')[i];
 const photo=$('photo');let cur=0;
 const look=i=>{const n=PICTURES.length;cur=(i+n)%n;const q=PICTURES[cur];$('pic').src=q.src||blank(cur);$('pic').alt=q.says||`Picture of us, ${cur+1} of ${n}`;$('says').textContent=q.src?q.says:q.says||'Your words go here';$('says').hidden=!$('says').textContent;$('pnum').textContent=`${cur+1} of ${n}`;starOf(cur).classList.add('open');
-  if(!opened.includes(cur)){opened.push(cur);joinUp();if(opened.length===n)$('hint').textContent='That’s all of them so far. Let’s make more.'}};
+  if(!opened.includes(cur)){opened.push(cur);if(opened.length===n){$('hint').textContent='That’s all of them so far. Let’s make more.';hush()}}};
 $('pics').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(playing)finish();const q=b.getBoundingClientRect();photo.style.setProperty('--ox',q.x+q.width/2-W/2+'px');photo.style.setProperty('--oy',q.y+q.height/2-H/2+'px');look([...$('pics').querySelectorAll('button')].indexOf(b));photo.showModal();$('pclose').focus()};
 $('pprev').onclick=()=>look(cur-1);$('pnext').onclick=()=>look(cur+1);$('pclose').onclick=()=>photo.close();
 photo.addEventListener('click',e=>{if(e.target===photo)photo.close()});
