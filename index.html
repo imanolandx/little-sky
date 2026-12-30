@@ -137,6 +137,10 @@ small{font-size:13px;color:var(--soft);display:block}
 #stars b{font:400 28px/1.15 var(--display);display:block}
 #stars strong{font-size:27px;font-weight:400;line-height:1.2;color:var(--lemon);display:block}
 #stars p{font-size:16px;line-height:1.35}
+#stars .inf svg{position:static;display:block;width:3.2em;height:1.6em;margin:0 0 -.1em -.28em}
+#stars .inf path{fill:none;stroke:var(--rose);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#stars .inf .run{stroke:#fff;stroke-dasharray:9 91;animation:run 3.2s linear infinite}
+@keyframes run{to{stroke-dashoffset:-100}}
 @media(min-width:760px){
   #stars{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
   #stars li{margin:var(--y) 0 0;grid-template-columns:minmax(0,1fr)}
@@ -195,6 +199,7 @@ small{font-size:13px;color:var(--soft);display:block}
 #ask>div{display:flex;flex-direction:column;align-items:center;gap:16px;outline:0}
 #ask h2{font-size:clamp(46px,13.4vw,88px);max-width:8.2em}
 #ask p{max-width:23em;font-size:clamp(18px,4.8vw,21px)}
+.yes #q{opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s}
 #ask .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
 #yes{background:var(--rose);padding:0 40px}
 #no{position:relative;z-index:2;padding:0 32px;background:rgba(8,18,51,.72);transition:transform .5s cubic-bezier(.3,1.35,.5,1);touch-action:manipulation}
@@ -206,16 +211,11 @@ small{font-size:13px;color:var(--soft);display:block}
     <h2>Can you be my girlfriend?</h2>
     <div class="row"><button id="yes">Yes</button><button id="no" class="ghost">No</button></div>
   </div>
-  <div id="a-yes" tabindex="-1" hidden>
-    <h2>You just made my whole night</h2>
-    <p>Come tell me yourself. I’m definitely staring at my phone right now.</p>
-    <div class="row"><a class="btn wa" target="_blank" rel="noopener">Tell me on WhatsApp</a></div>
-  </div>
 </section>
 
 <style>
 #us{gap:8px}
-#us h2{font-size:clamp(42px,12vw,80px)}
+#us h2{font-size:clamp(31px,9.2vw,64px);max-width:11em;line-height:1.2}
 #pics{position:absolute;inset:0}
 #pics>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #pics>svg path{fill:none;stroke:#ffc9d3;stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:round;animation:glow .9s ease-out}
@@ -225,11 +225,11 @@ small{font-size:13px;color:var(--soft);display:block}
 @keyframes twinkle{from{transform:rotate(var(--r)) scale(.82)}to{transform:rotate(calc(var(--r) + 9deg)) scale(1.08)}}
 #us h2,#us p{position:relative;pointer-events:none}
 #us .wa{position:absolute;z-index:2;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:max(16px,calc(50% - 450px))}
-@media(max-height:640px){#us h2{font-size:38px}#us p{font-size:16px}}
+@media(max-height:640px){#us h2{font-size:31px}#us p{font-size:16px}}
 </style>
 <section id="us" hidden>
-  <h2>Our little sky</h2>
-  <p id="hint">Every big star is keeping a picture of us</p>
+  <h2>Our moments together that led us here</h2>
+  <p id="hint">Tap a big star to open one</p>
   <div id="pics"></div>
   <a class="btn wa" target="_blank" rel="noopener">Tell me on WhatsApp</a>
 </section>
@@ -258,7 +258,7 @@ small{font-size:13px;color:var(--soft);display:block}
 #map h2{font-size:30px}#map>p{font-size:14px}#stars{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#stars li{margin:0!important;grid-template-columns:minmax(0,1fr);gap:2px}#stars b{font-size:22px}#stars strong{font-size:20px}#stars p{font-size:14px}
 .song{display:grid!important;grid-template-columns:auto minmax(0,330px);gap:4px 96px!important;align-content:center;justify-content:center;text-align:left!important;padding-left:40px!important;padding-right:40px!important}.song>*{grid-column:2}.sleeve{--s:min(52vh,210px);grid-column:1!important;grid-row:1/span 6;align-self:center;transform:rotate(-3deg)}.hosted .sleeve{--s:min(52vh,210px)}.song .tune{justify-self:start;width:100%}.hosted .song .tune{height:80px;width:270px}.hosted .song{gap:2px 96px!important;padding-top:52px!important;padding-bottom:20px!important}.hosted .song>p.lead{font-size:15px}.hosted .song h2{font-size:26px}.hosted .song .by{font-size:15px}.hosted .song .why{font-size:15px;margin-bottom:4px}.song h2{font-size:32px}.song .why{margin:0 0 8px;font-size:16px;line-height:1.35}.song a.btn{justify-self:start;min-height:42px}
 #ask>div{gap:6px}#ask h2{font-size:38px;max-width:none}#ask p{font-size:16px;max-width:36em}
-#us h2{font-size:32px}
+#us h2{font-size:28px;max-width:none}
 #photo[open]{flex-direction:row;gap:26px}#photo img{max-height:calc(100dvh - 116px)}#photo figcaption{font-size:20px;min-height:44px;padding:8px 6px 10px}#photo div{flex-direction:column}
 }
 </style>
@@ -276,7 +276,7 @@ const MOMENTS=[
   {where:'Instagram', on:'2026-11-08'},
   {where:'WhatsApp',  on:'2026-11-12'},
   {where:'Threads',   on:'2026-12-03'},
-  {where:'Real life', on:'', note:'The part no app can count.'}   /* add a date in on:'' to count this one too */
+  {where:'Real life', on:''}   /* no date: shown as infinity. Add a date in on:'' to count it instead */
 ];
 const NEW_YEAR='2027-01-01';
 const SONGS=[
@@ -310,7 +310,7 @@ const pl=(n,w)=>n+'\u00a0'+w+(n===1?'':'s');
 const spark=(c,r)=>`<svg viewBox="-22 -22 44 44" aria-hidden="true"><circle r="${r+5}" fill="${c}" opacity=".18"/><path fill="${c}" d="M0-${r*1.5}Q1.5-1.5 ${r*1.5} 0 1.5 1.5 0 ${r*1.5}-1.5 1.5-${r*1.5} 0-1.5-1.5 0-${r*1.5}Z"/></svg>`;
 $('stars').innerHTML='<svg aria-hidden="true" id="lines" fill="none" stroke="#cfd8f7" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round">'+'<path/>'.repeat(MOMENTS.length-1)+'</svg>'+MOMENTS.map((m,i)=>{
   const d=m.on&&Math.round((day(NEW_YEAR)-when(m))/DAY);
-  return `<li style="--x:${[0,13,4,17][i%4]}%;--y:${[96,20,72,0][i%4]}px">${spark(i===3?'#ffa9ba':'#ffe9a6',8+i*1.6)}<div><b>${esc(m.where)}</b>${m.on?`<strong>${pl(d,'day')}</strong><p>since ${esc(fmt.format(when(m)))}</p>`:`<p>${esc(m.note)}</p>`}</div></li>`}).join('');
+  return `<li style="--x:${[0,13,4,17][i%4]}%;--y:${[96,20,72,0][i%4]}px">${spark(i===3?'#ffa9ba':'#ffe9a6',8+i*1.6)}<div><b>${esc(m.where)}</b>${m.on?`<strong>${pl(d,'day')}</strong><p>since ${esc(fmt.format(when(m)))}</p>`:`<strong class="inf" role="img" aria-label="Infinite"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M24 12C19 4 5 2 5 12s14 8 19 0 19-10 19 0-14 8-19 0Z"/><path class="run" pathLength="100" d="M24 12C19 4 5 2 5 12s14 8 19 0 19-10 19 0-14 8-19 0Z"/></svg></strong>`}</div></li>`}).join('');
 const wire=()=>{const o=$('stars').getBoundingClientRect();
   const pts=[...document.querySelectorAll('#stars li>svg')].map(e=>{const r=e.getBoundingClientRect();return[r.x+r.width/2-o.x,r.y+r.height/2-o.y]});
   const seg=$('lines').children;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i],L=Math.hypot(c-a,e-b)||1,k=20/L;seg[i-1].setAttribute('d',`M${a+(c-a)*k} ${b+(e-b)*k}L${c-(c-a)*k} ${e-(e-b)*k}`)}};
@@ -379,7 +379,7 @@ let aim=-1,jump=0;
 const go=i=>{at=aim=Math.max(0,Math.min(N-1,i));story.scrollTo({left:at*story.clientWidth,behavior:calm.matches?'auto':'smooth'});ui();
   clearTimeout(jump);jump=setTimeout(()=>{if(aim>=0&&Math.abs(story.scrollLeft-aim*story.clientWidth)>8)story.scrollTo({left:aim*story.clientWidth,behavior:'instant'});aim=-1},1000)};
 story.addEventListener('touchstart',()=>{aim=-1;clearTimeout(jump)},{passive:true});
-const ui=()=>{$('prev').disabled=at===0;$('next').disabled=at===N-1;$('next').textContent=at===ASK?'See our pictures':at?'Next':'Start'};
+const ui=()=>{$('prev').disabled=at===0;$('next').disabled=at===N-1;$('next').textContent=at===ASK?'Our moments':at?'Next':'Start'};
 $('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
 addEventListener('keydown',e=>{if($('photo').open)return;const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(at+k)}});
 story.addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(playing){finish();return}if(at>ASK||at===ASK&&!yes)return;go(at+(e.clientX<W*.3?-1:1))});
@@ -427,7 +427,7 @@ const four=(x,y,r,c,glow)=>{const g=cx2.createRadialGradient(x,y,0,x,y,r*glow);g
   const k=r*.12;cx2.fillStyle=c;cx2.beginPath();cx2.moveTo(x,y-r);cx2.quadraticCurveTo(x+k,y-k,x+r,y);cx2.quadraticCurveTo(x+k,y+k,x,y+r);cx2.quadraticCurveTo(x-k,y+k,x-r,y);cx2.quadraticCurveTo(x-k,y-k,x,y-r);cx2.fill();
   cx2.fillStyle='#fff';cx2.beginPath();cx2.arc(x,y,r*.2,0,TAU);cx2.fill()};
 let pens=[],dust=[],tally=null,ready=false,quiet=[];
-const hush=()=>{quiet=pages.map(s=>{const o=s.getBoundingClientRect();return[...s.querySelectorAll('h1,h2,p,small,#n,#unit,#tick,strong,b')].map(e=>{const r=e.getBoundingClientRect();return[r.x-o.x-5,r.y-o.y-3,r.right-o.x+5,r.bottom-o.y+3]}).filter(r=>r[2]-r[0]>12)})};
+const hush=()=>{quiet=pages.map(s=>{const o=s.getBoundingClientRect();return[...s.querySelectorAll('h1,h2,p,small,#n,#unit,#tick,strong,b')].map(e=>{const r=e.getBoundingClientRect();return[r.x-o.x-5,r.y-o.y-3,r.right-o.x+5,r.bottom-o.y+3]}).filter(r=>r[2]-r[0]>12)});if(yes)quiet[ASK]=[]};
 const under=(x,y)=>{for(const j of[Math.floor(p),Math.ceil(p)]){const X=x-(j-p)*W;for(const r of quiet[j]||[])if(X>r[0]&&X<r[2]&&y>r[1]&&y<r[3])return 1}return 0};
 let shots=[],nextShot=3500,joined=0,last=0;
 const shoot=(t,wait=0)=>shots.push({b:t+wait,x:.15+Math.random()*.95,y:Math.random()*.4,l:.7+Math.random()*.6});
@@ -494,8 +494,10 @@ if(!calm.matches)[...pages,$('us')].forEach(s=>s.classList.add('wait'));
 document.fonts.ready.then(()=>{ready=true;arrive()});
 
 /* Her answer */
-const show=id=>{for(const k of['q','a-yes'])$(k).hidden=k!==id;hush();if(id!=='q'){$(id).focus({preventScroll:true});play($(id))}else finish()};
-$('yes').onclick=()=>{clearInterval(hopping);yes=true;document.body.classList.add('yes');unlock();show('a-yes');if(calm.matches)draw(0);else for(let i=0;i<46;i++)shoot(performance.now(),i*110+Math.random()*120)};
+/* No words after Yes: the two stars join, she appears beside him, then the page glides on to the moments. */
+$('yes').onclick=()=>{clearInterval(hopping);finish();yes=true;document.body.classList.add('yes');unlock();hush();$('next').focus({preventScroll:true});
+  if(calm.matches)draw(0);else for(let i=0;i<46;i++)shoot(performance.now(),i*110+Math.random()*120);
+  setTimeout(()=>{if(at===ASK)go(ASK+1)},calm.matches?1200:4200)};
 /* Our little sky: one star for each picture, thrown at random, so it is a different sky on every visit. */
 const blank=i=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 200 250"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#0b1647"/><stop offset=".7" stop-color="#3f6cb8"/><stop offset="1" stop-color="#ffc1ae"/></linearGradient></defs><path fill="url(#g)" d="M0 0h200v250H0Z"/>${st(82,92,17,'#ffe9a6')}${st(120,92,17,'#ffa9ba')}<path fill="#0a1640" d="M0 250v-34q50-22 100-10t100-6v50Z"/><text x="100" y="142" fill="#fff" font-family="Jost,Century Gothic,Arial,sans-serif" font-size="13" text-anchor="middle">Picture ${i+1} goes here</text></svg>`);
 let spots=[],opened=[];
