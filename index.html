@@ -217,9 +217,10 @@ small{font-size:13px;color:var(--soft);display:block}
 #us{gap:8px}
 #us h2{font-size:clamp(31px,9.2vw,64px);max-width:11em;line-height:1.2}
 #pics{position:absolute;inset:0}
-#pics button{position:absolute;width:60px;height:60px;min-height:0;padding:0;margin:-30px 0 0 -30px;border-radius:50%;background:none;touch-action:manipulation}
+#pics button{--b:60px;position:absolute;width:var(--b);height:var(--b);min-height:0;padding:0;margin:calc(var(--b)/-2) 0 0 calc(var(--b)/-2);border-radius:50%;background:none;touch-action:manipulation}
 #pics button svg{width:var(--z);height:var(--z);flex:none;overflow:visible;animation:twinkle var(--t) ease-in-out infinite alternate;transform-origin:50% 50%}
 #pics .open svg path{fill:var(--rose)}
+#pics.many button{--b:48px}
 @keyframes twinkle{from{transform:rotate(var(--r)) scale(.82)}to{transform:rotate(calc(var(--r) + 9deg)) scale(1.08)}}
 #us h2,#us p{position:relative;pointer-events:none}
 @media(max-height:640px){#us h2{font-size:31px}#us p{font-size:16px}}
@@ -287,7 +288,16 @@ const PICTURES=[
   {src:'moment-2.jpg', says:''},
   {src:'moment-3.jpg', says:''},
   {src:'moment-4.jpg', says:''},
-  {src:'moment-5.jpg', says:''}
+  {src:'moment-5.jpg', says:''},
+  {src:'moment-6.jpg', says:''},
+  {src:'moment-7.jpg', says:''},
+  {src:'moment-8.jpg', says:''},
+  {src:'moment-9.jpg', says:''},
+  {src:'moment-10.jpg', says:''},
+  {src:'moment-11.jpg', says:''},
+  {src:'moment-12.jpg', says:''},
+  {src:'moment-13.jpg', says:''},
+  {src:'moment-14.jpg', says:''}
 ];
 /* --------------------------------------------------------------------------------------------------------------- */
 
@@ -494,19 +504,19 @@ $('yes').onclick=()=>{clearInterval(hopping);finish();yes=true;document.body.cla
 /* Our little sky: one star for each picture, thrown at random, so it is a different sky on every visit. */
 const blank=i=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 200 250"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#0b1647"/><stop offset=".7" stop-color="#3f6cb8"/><stop offset="1" stop-color="#ffc1ae"/></linearGradient></defs><path fill="url(#g)" d="M0 0h200v250H0Z"/>${st(82,92,17,'#ffe9a6')}${st(120,92,17,'#ffa9ba')}<path fill="#0a1640" d="M0 250v-34q50-22 100-10t100-6v50Z"/><text x="100" y="142" fill="#fff" font-family="Jost,Century Gothic,Arial,sans-serif" font-size="13" text-anchor="middle">Picture ${i+1} goes here</text></svg>`);
 let spots=[],opened=[];
-const throwStars=()=>{const u=$('us'),o=u.getBoundingClientRect(),n=PICTURES.length,R=Math.random;
-  const busy=[...u.querySelectorAll('h2,p')].map(e=>{const q=e.getBoundingClientRect();return[q.x-o.x-34,q.y-o.y-32,q.right-o.x+34,q.bottom-o.y+32]});
-  busy.push([W/2-70,0,W/2+70,H<=480?80:130],[0,H-104,Math.max(140,W/2-300),H]);
-  let keep=null;
+const throwStars=()=>{const edge0=PICTURES.length>8?26:33;const u=$('us'),o=u.getBoundingClientRect(),n=PICTURES.length,R=Math.random;
+  const busy=[...u.querySelectorAll('h2,p')].map(e=>{const q=e.getBoundingClientRect();return[q.x-o.x-edge0,q.y-o.y-edge0,q.right-o.x+edge0,q.bottom-o.y+edge0]});
+  busy.push([W/2-70,0,W/2+70,H<=480?80:130],[W/2-466>0?W/2-466:0,H-98,Math.max(0,W/2-466)+136,H]);
+  let keep=null;const gap=n>8?50:62,edge=n>8?28:36;
   for(let round=0;round<60;round++){const got=[];let near=Math.min(150,Math.sqrt(W*H/n)*.5);
-    for(let t=0;got.length<n&&t<4000;t++){if(t%400===399)near*=.8;const x=36+R()*(W-72),y=58+R()*(H-58-50);
-      if(busy.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])||got.some(g=>Math.hypot(g[0]-x,g[1]-y)<Math.max(62,near)))continue;got.push([x,y])}
+    for(let t=0;got.length<n&&t<4000;t++){if(t%400===399)near*=.8;const x=edge+R()*(W-edge*2),y=52+R()*(H-52-34);
+      if(busy.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])||got.some(g=>Math.hypot(g[0]-x,g[1]-y)<Math.max(gap,near)))continue;got.push([x,y])}
     if(got.length<n){keep=keep&&keep.length>=got.length?keep:got;continue}
     keep=got;const xs=got.map(g=>g[0]),ys=got.map(g=>g[1]);
     if(n<3||Math.max(...xs)-Math.min(...xs)>W*.5&&Math.max(...ys)-Math.min(...ys)>H*.38)break}   /* random, but never all bunched in one corner */
   while(keep.length<n)keep.push([40+R()*(W-80),H*.3+R()*H*.5]);return keep};
-const scatter=()=>{const box=$('pics'),R=Math.random;
-  if(!box.children.length)box.innerHTML=PICTURES.map((q,i)=>`<button class="k" aria-label="Open picture ${i+1} of ${PICTURES.length}"><svg viewBox="-28 -28 56 56" aria-hidden="true" style="--z:${38+R()*28|0}px;--r:${R()*44-22|0}deg;--t:${(1.2+R()*1.6).toFixed(2)}s;animation-delay:${(-R()*3).toFixed(2)}s"><circle r="26" fill="#ffe9a6" opacity=".12"/><circle r="15" fill="#ffe9a6" opacity=".2"/>${st(0,0,21,R()>.35?'#ffe9a6':'#fffaf0')}<circle r="3.500" fill="#fff"/></svg></button>`).join('');
+const scatter=()=>{const box=$('pics'),R=Math.random;box.classList.toggle('many',PICTURES.length>8);
+  if(!box.children.length)box.innerHTML=PICTURES.map((q,i)=>`<button class="k" aria-label="Open picture ${i+1} of ${PICTURES.length}"><svg viewBox="-28 -28 56 56" aria-hidden="true" style="--z:${PICTURES.length>8?30+R()*18|0:38+R()*28|0}px;--r:${R()*44-22|0}deg;--t:${(1.2+R()*1.6).toFixed(2)}s;animation-delay:${(-R()*3).toFixed(2)}s"><circle r="26" fill="#ffe9a6" opacity=".12"/><circle r="15" fill="#ffe9a6" opacity=".2"/>${st(0,0,21,R()>.35?'#ffe9a6':'#fffaf0')}<circle r="3.500" fill="#fff"/></svg></button>`).join('');
   spots=throwStars();box.querySelectorAll('button').forEach((b,i)=>{b.style.left=spots[i][0]+'px';b.style.top=spots[i][1]+'px'});
 };
 /* the pictures load quietly while she is on the last song, so they open at once later */
