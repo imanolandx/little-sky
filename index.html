@@ -222,14 +222,12 @@ small{font-size:13px;color:var(--soft);display:block}
 #pics .open svg path{fill:var(--rose)}
 @keyframes twinkle{from{transform:rotate(var(--r)) scale(.82)}to{transform:rotate(calc(var(--r) + 9deg)) scale(1.08)}}
 #us h2,#us p{position:relative;pointer-events:none}
-#us .wa{position:absolute;z-index:2;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:max(16px,calc(50% - 450px))}
 @media(max-height:640px){#us h2{font-size:31px}#us p{font-size:16px}}
 </style>
 <section id="us" hidden>
   <h2>Our moments together that led us here</h2>
   <p id="hint">Tap a big star to open one</p>
   <div id="pics"></div>
-  <a class="btn wa" target="_blank" rel="noopener">Tell me on WhatsApp</a>
 </section>
 </main>
 
@@ -249,7 +247,7 @@ small{font-size:13px;color:var(--soft);display:block}
 </style>
 <style>
 @media(max-height:590px) and (min-height:481px){.sleeve{--s:min(40vw,19vh)}.hosted .sleeve{--s:min(34vw,14vh)}.song .why{line-height:1.25!important;margin-bottom:4px!important}.song h2{font-size:32px}.song>p.lead{font-size:16px}.song a.btn{min-height:42px}}
-@media(max-width:350px){#us .wa,#nav button{padding:0 16px;font-size:15px}}
+@media(max-width:350px){#nav button{padding:0 16px;font-size:15px}}
 @media(max-height:480px){
 #hello{gap:8px}#hello h1{font-size:54px}#hello p{font-size:16px;max-width:34em;line-height:1.35}
 #days{padding-top:40px!important}#n{font-size:96px}#days h2{font-size:15px;max-width:none}#unit{font-size:24px}#cap{bottom:18px!important;left:130px;right:130px;font-size:14px!important}#tick{font-size:14px}
@@ -291,8 +289,6 @@ const PICTURES=[
   {src:'', says:''},
   {src:'', says:''}
 ];
-const WHATSAPP='';                       /* optional: his number, digits only, e.g. 60123456789 */
-const REPLY='Yes, I’ll be your girlfriend';
 /* --------------------------------------------------------------------------------------------------------------- */
 
 const $=i=>document.getElementById(i), TAU=Math.PI*2;
@@ -357,7 +353,6 @@ $('ask').insertAdjacentHTML('beforebegin',SONGS.map((s,i)=>`<section class="song
   <div class="tune"><a class="btn ghost" target="_blank" rel="noopener" href="https://open.spotify.com/track/${esc(s.id)}">Listen on Spotify</a><div class="slot"></div></div></section>`).join(''));
 
 $('town').innerHTML=Array.from({length:34},(_,i)=>{const x=300+rnd()*620;return`<circle cx="${x|0}" cy="${262+rnd()*34|0}" r="${1.6+rnd()*1.6}" opacity="${.5+rnd()*.5}"/>`}).join('');
-document.querySelectorAll('.wa').forEach(e=>e.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(REPLY));
 
 /* Countdown to New Year, then a greeting */
 const count=()=>{const s=Math.ceil((day(NEW_YEAR)-Date.now())/1000),h=Math.floor(s/3600);
@@ -500,7 +495,7 @@ $('yes').onclick=()=>{clearInterval(hopping);finish();yes=true;document.body.cla
 const blank=i=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 200 250"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#0b1647"/><stop offset=".7" stop-color="#3f6cb8"/><stop offset="1" stop-color="#ffc1ae"/></linearGradient></defs><path fill="url(#g)" d="M0 0h200v250H0Z"/>${st(82,92,17,'#ffe9a6')}${st(120,92,17,'#ffa9ba')}<path fill="#0a1640" d="M0 250v-34q50-22 100-10t100-6v50Z"/><text x="100" y="142" fill="#fff" font-family="Jost,Century Gothic,Arial,sans-serif" font-size="13" text-anchor="middle">Picture ${i+1} goes here</text></svg>`);
 let spots=[],opened=[];
 const throwStars=()=>{const u=$('us'),o=u.getBoundingClientRect(),n=PICTURES.length,R=Math.random;
-  const busy=[...u.querySelectorAll('h2,p,.wa')].map(e=>{const q=e.getBoundingClientRect();return[q.x-o.x-34,q.y-o.y-32,q.right-o.x+34,q.bottom-o.y+32]});
+  const busy=[...u.querySelectorAll('h2,p')].map(e=>{const q=e.getBoundingClientRect();return[q.x-o.x-34,q.y-o.y-32,q.right-o.x+34,q.bottom-o.y+32]});
   busy.push([W/2-70,0,W/2+70,H<=480?80:130],[0,H-104,Math.max(140,W/2-300),H]);
   let keep=null;
   for(let round=0;round<60;round++){const got=[];let near=Math.min(150,Math.sqrt(W*H/n)*.5);
