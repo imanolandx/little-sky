@@ -240,6 +240,7 @@ small{font-size:13px;color:var(--soft);display:block}
 #photo figure{margin:0 auto;background:#fffdf6;padding:12px 12px 0;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.45);transform:rotate(-1.5deg);width:max-content;max-width:min(90%,560px);flex:none}
 #photo img{display:block;margin:auto;max-width:100%;max-height:58vh;max-height:min(calc(100dvh - 226px),640px);border-radius:2px;background:#0d1f5c}
 #photo figcaption{font:400 clamp(24px,6.6vw,32px)/1.2 var(--display);text-align:center;padding:12px 6px 16px;min-height:58px;width:0;min-width:100%;text-wrap:balance}
+#photo figcaption[hidden]{display:block!important;visibility:hidden;min-height:0;height:38px;padding:0}
 #photo div{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--ink);flex:none}
 #photo div span{min-width:3.6em;text-align:center}
 #photo button{padding:0 18px}
@@ -282,12 +283,11 @@ const SONGS=[
 ];
 /* One star for each picture. src: the image, says: a short handwritten line under it (can be left empty). */
 const PICTURES=[
-  {src:'', says:''},
-  {src:'', says:''},
-  {src:'', says:''},
-  {src:'', says:''},
-  {src:'', says:''},
-  {src:'', says:''}
+  {src:'moment-1.jpg', says:''},
+  {src:'moment-2.jpg', says:''},
+  {src:'moment-3.jpg', says:''},
+  {src:'moment-4.jpg', says:''},
+  {src:'moment-5.jpg', says:''}
 ];
 /* --------------------------------------------------------------------------------------------------------------- */
 
@@ -508,7 +508,10 @@ const throwStars=()=>{const u=$('us'),o=u.getBoundingClientRect(),n=PICTURES.len
 const scatter=()=>{const box=$('pics'),R=Math.random;
   if(!box.children.length)box.innerHTML=PICTURES.map((q,i)=>`<button class="k" aria-label="Open picture ${i+1} of ${PICTURES.length}"><svg viewBox="-28 -28 56 56" aria-hidden="true" style="--z:${38+R()*28|0}px;--r:${R()*44-22|0}deg;--t:${(1.2+R()*1.6).toFixed(2)}s;animation-delay:${(-R()*3).toFixed(2)}s"><circle r="26" fill="#ffe9a6" opacity=".12"/><circle r="15" fill="#ffe9a6" opacity=".2"/>${st(0,0,21,R()>.35?'#ffe9a6':'#fffaf0')}<circle r="3.500" fill="#fff"/></svg></button>`).join('');
   spots=throwStars();box.querySelectorAll('button').forEach((b,i)=>{b.style.left=spots[i][0]+'px';b.style.top=spots[i][1]+'px'});
-  PICTURES.forEach(q=>{if(q.src)new Image().src=q.src})};
+};
+/* the pictures load quietly while she is on the last song, so they open at once later */
+let loaded=[];
+const preload=()=>{if(!loaded.length)loaded=PICTURES.filter(q=>q.src).map(q=>{const m=new Image();m.src=q.src;return m})};
 const starOf=i=>$('pics').querySelectorAll('button')[i];
 const photo=$('photo');let cur=0;
 const look=i=>{const n=PICTURES.length;cur=(i+n)%n;const q=PICTURES[cur];$('pic').src=q.src||blank(cur);$('pic').alt=q.says||`Picture of us, ${cur+1} of ${n}`;$('says').textContent=q.src?q.says:q.says||'Your words go here';$('says').hidden=!$('says').textContent;$('pnum').textContent=`${cur+1} of ${n}`;starOf(cur).classList.add('open');
@@ -532,7 +535,7 @@ const bringPlayers=()=>{if(!HOSTED||asked)return;asked=true;
   window.onSpotifyIframeApiReady=api=>document.querySelectorAll('.tune').forEach((box,i)=>api.createController(box.querySelector('.slot'),{uri:'spotify:track:'+SONGS[i].id,width:'100%',height:80},ctl=>{const me=players[i]={ctl,ready:false};
     ctl.addListener('ready',()=>{me.ready=true;box.classList.add('ready');box.querySelector('iframe')?.setAttribute('title',SONGS[i].title+' on Spotify');if(song===i)ctl.play()})}));
   const j=document.createElement('script');j.src='https://open.spotify.com/embed/iframe-api/v1';j.async=true;document.head.append(j)};
-story.addEventListener('scroll',()=>{if(p>.4)bringPlayers();if(Math.abs(p-Math.round(p))<.3)songAt()},{passive:true});
+story.addEventListener('scroll',()=>{if(p>.4)bringPlayers();if(p>ASK-1.5)preload();if(Math.abs(p-Math.round(p))<.3)songAt()},{passive:true});
 
 /* The No button: one tap sets it off, then it keeps hopping to random spots. It never lands on Yes, the words or Back. */
 const no=$('no');let nx=0,ny=0,hopping=0;
